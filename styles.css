@@ -1,0 +1,102 @@
+
+:root{
+  --bg:#07111f;
+  --panel:#101b2d;
+  --panel-2:#152238;
+  --text:#f4f7fb;
+  --muted:#9eb0c8;
+  --accent:#4aa3ff;
+  --good:#33c18d;
+  --warn:#f5b942;
+  --bad:#ff6b6b;
+  --border:rgba(255,255,255,.08);
+  --shadow:0 14px 40px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:linear-gradient(180deg,#07111f 0%,#0b1526 100%);
+  color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app-shell{min-height:100vh;padding-bottom:92px}
+.topbar{
+  position:sticky;top:0;z-index:10;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 18px 14px;
+  background:rgba(7,17,31,.88);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.brand h1{font-size:20px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.icon-btn,.primary-btn,.ghost-btn,.danger-btn{
+  border:0;border-radius:14px;padding:11px 14px;color:white
+}
+.icon-btn{background:var(--panel-2);font-size:20px}
+.primary-btn{background:var(--accent);font-weight:700}
+.ghost-btn{background:transparent;border:1px solid var(--border)}
+.danger-btn{background:var(--bad)}
+.content{padding:16px;max-width:760px;margin:0 auto}
+.hero{
+  background:linear-gradient(135deg,#16345b,#10203a);
+  border:1px solid rgba(74,163,255,.22);
+  border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px
+}
+.hero h2{margin:0 0 6px;font-size:24px}.hero p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{
+  background:rgba(16,27,45,.94);border:1px solid var(--border);
+  border-radius:18px;padding:16px;box-shadow:var(--shadow)
+}
+.card h3{margin:0 0 8px;font-size:14px;color:var(--muted);font-weight:600}
+.metric{font-size:28px;font-weight:800}.metric-label{font-size:12px;color:var(--muted);margin-top:3px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}
+.section-head h2{font-size:18px;margin:0}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{
+  display:flex;justify-content:space-between;gap:14px;align-items:center;
+  background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:14px
+}
+.item-main{min-width:0}.item-title{font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-sub{color:var(--muted);font-size:13px;margin-top:4px}
+.badge{padding:6px 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+.badge.good{background:rgba(51,193,141,.16);color:#74e0b6}
+.badge.warn{background:rgba(245,185,66,.16);color:#ffd779}
+.badge.bad{background:rgba(255,107,107,.16);color:#ff9999}
+.bottom-nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;
+  display:grid;grid-template-columns:repeat(5,1fr);
+  background:rgba(8,17,31,.96);backdrop-filter:blur(18px);
+  border-top:1px solid var(--border);padding:8px 6px calc(8px + env(safe-area-inset-bottom))
+}
+.nav-btn{
+  border:0;background:transparent;color:var(--muted);padding:8px 2px;border-radius:12px;
+  font-size:10px;display:flex;flex-direction:column;gap:4px;align-items:center
+}
+.nav-btn .emoji{font-size:20px}.nav-btn.active{color:white;background:rgba(74,163,255,.12)}
+.fab{
+  position:fixed;right:18px;bottom:94px;z-index:15;
+  width:56px;height:56px;border-radius:50%;border:0;background:var(--accent);
+  color:white;font-size:30px;box-shadow:0 12px 30px rgba(74,163,255,.35)
+}
+.modal-backdrop{
+  position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.62);
+  display:flex;align-items:flex-end;justify-content:center
+}
+.modal{
+  width:100%;max-width:760px;background:#0c1728;border-radius:24px 24px 0 0;
+  border:1px solid var(--border);padding:18px;max-height:88vh;overflow:auto
+}
+.modal h2{margin-top:0}
+.field{margin-bottom:13px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.field input,.field textarea,.field select{
+  width:100%;border:1px solid var(--border);border-radius:13px;
+  background:var(--panel);color:white;padding:12px
+}
+.field textarea{min-height:90px;resize:vertical}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:16px}
+.small{font-size:12px;color:var(--muted)}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}.bottom-nav{left:50%;transform:translateX(-50%);max-width:760px;border-radius:18px 18px 0 0}}
